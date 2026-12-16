@@ -1,94 +1,421 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>website</title>
-  <meta name="description" content="website — static website starter.">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Trei Ceaune — Fumărie Artizanală, Ceaun &amp; Ciolane de Porc</title>
+  <meta
+    name="description"
+    content="Restaurant cu bucătărie autentică: mâncare la ceaun din fontă pe arzător, preparate pe grătar și plită cu lemne, carne afumată 14 ore la smoker și ciolane de porc crocante."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">website</a>
-      <nav aria-label="Primary">
-        <ul class="nav-list">
-          <li><a href="#highlights">Highlights</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c1.5 3.5 4 5.2 4 9a4 4 0 1 1-8 0c0-1.9.9-3.6 2-5 0 2 1 3 2 3 0-2.5-.5-4.5 0-7z" />
+            <path d="M5 19h14" />
+            <path d="M7 22h10" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LA TREI CEAUNE</strong>
+          <span>Fumărie &amp; Foc Viu</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#specialitati">Specialități</a></li>
+        <li><a href="meniu.html">Meniu</a></li>
+        <li><a href="reteta.html">Rețete</a></li>
+        <li><a href="#program-foc">Programul Focului</a></li>
+        <li><a href="#rezervare">Rezervări</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="tray-btn" id="openTrayBtn" type="button" aria-label="Deschide selecția ta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Selecția Mea</span>
+          <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <a href="#rezervare" class="btn btn-primary btn-sm">Rezervă Masă</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Meniu navigare">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <main id="top">
     <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/hero-fire.jpg" alt="Bucătăria La Trei Ceaune: smoker cu foc viu pe lemne, grătar, plită cu lemne și ceaun pe arzător" />
+      </div>
+      <div class="hero-overlay"></div>
       <div class="container">
-        <p class="eyebrow">Static Web Starter</p>
-        <h1>Clean HTML, modern CSS, and progressive JavaScript.</h1>
-        <p class="lead">
-          Edit the files under <code>site/</code> in VSCodium or describe what you
-          want to build to your coding agent. Preview locally and verify every
-          change in a real headless browser.
-        </p>
-        <div class="actions">
-          <a class="button button-primary" href="#highlights">Explore structure</a>
-          <a class="button button-secondary" href="#contact">Next steps</a>
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Astăzi în smoker: Brisket 14h &amp; Ciolane la fag • Deschis 12:00 – 23:00</span>
+          </div>
+          <h1>Fum de <span>lemn tare</span>, plită cu jar și ceaune fără grabă.</h1>
+          <p class="hero-lead">
+            În bucătăria <strong>La Trei Ceaune</strong> combinăm tradiția cu precizia: tocănițe și gulaș în ceaune grele de fontă pe arzător cu flacără controlată, fripturi și legume pe grătarul și plita cu lemne, cărnuri afumate până la 14 ore în smoker și ciolane rumenite la cuptor.
+          </p>
+          <div class="hero-cta">
+            <a href="meniu.html" class="btn btn-primary">Vezi Meniul</a>
+            <a href="#rezervare" class="btn btn-outline">Rezervă o Masă Lângă Foc</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>14 Ore</strong>
+              <span>Afumare lentă Low &amp; Slow</span>
+            </div>
+            <div class="stat-item">
+              <strong>100% Lemn</strong>
+              <span>Fag, stejar și cireș uscat</span>
+            </div>
+            <div class="stat-item">
+              <strong>~1.1 kg</strong>
+              <span>Porția de ciolan afumat și copt</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="highlights" class="section">
+    <!-- The 3 Pillars -->
+    <section class="section section-alt" id="specialitati">
       <div class="container">
-        <h2>Starter Foundations</h2>
-        <div class="card-grid">
-          <article class="card">
-            <h3>Zero Build Friction</h3>
-            <p>Plain semantic HTML5 and CSS custom properties render directly in the browser with no bundler required.</p>
+        <div class="section-header">
+          <div class="eyebrow">Smoker, Grătar, Plită &amp; Ceaun</div>
+          <h2>Meșteșugul bucătăriei pe lemn, jar și fontă</h2>
+          <p>
+            Fiecare preparat pornește dimineața devreme, când aprindem lemnele de esență tare în smoker, la grătar și sub plită, iar ceaunele de fontă fierb domol pe arzătoare cu flacără controlată.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <img src="assets/ceaun-dish.jpg" alt="Gulaș tradițional gătit lent în ceaun de fontă pe arzător cu butelie" />
+              <span class="pillar-tag">FONTĂ &amp; ARZĂTOR</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Mâncare la Ceaun</h3>
+              <p>
+                Gulaș boieresc de vită, tocăniță de mistreț cu hribi și fasole scăzută cu afumătură.
+                Gătite încet în ceaune de fontă pe arzător cu flacără domoală, completate de legume coapte pe grătarul cu lemne.
+              </p>
+              <div class="pillar-meta">
+                <span>4–5 ore fierbere lentă</span>
+                <a class="pillar-link" href="meniu.html?categorie=ceaun">Vezi preparatele →</a>
+              </div>
+            </div>
           </article>
-          <article class="card">
-            <h3>Responsive by Default</h3>
-            <p>Fluid typography and CSS Grid adapt cleanly from mobile phones to desktop monitors without horizontal overflow.</p>
+
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <img src="assets/smoker-platter.jpg" alt="Platou de carne afumată la smoker: brisket, coaste și pulled pork" />
+              <span class="pillar-tag">SMOKER OFFSET 115°C</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Smoker Low &amp; Slow</h3>
+              <p>
+                Brisket de vită Black Angus cu inel roz de fum, coaste St. Louis glazurate cu bourbon și pulled pork
+                fraged care se desface la o simplă atingere de furculiță.
+              </p>
+              <div class="pillar-meta">
+                <span>6–14 ore pe lemn de cireș</span>
+                <a class="pillar-link" href="meniu.html?categorie=smoker">Vezi preparatele →</a>
+              </div>
+            </div>
           </article>
-          <article class="card">
-            <h3>Browser-Checked</h3>
-            <p><code>site/checks/check.py</code> verifies desktop and mobile viewports in Chromium before every checkpoint.</p>
+
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <img src="assets/ciolan-porc.jpg" alt="Ciolan de porc crocant servit cu varză călită, hrean și usturoi copt" />
+              <span class="pillar-tag">VEDETA CASEI</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Ciolane de Porc</h3>
+              <p>
+                Marinate 48 de ore în saramură cu usturoi, ienibahar și dafin, afumate la cald și rumenite la final
+                pentru șorici auriu și crocant. Servite cu varză călită, hrean și muștar.
+              </p>
+              <div class="pillar-meta">
+                <span>48h marinare + 6h fum</span>
+                <a class="pillar-link" href="meniu.html?categorie=ciolan">Vezi ciolanele →</a>
+              </div>
+            </div>
           </article>
+        </div>
+
+        <div class="pillars-cta">
+          <a href="meniu.html" class="btn btn-primary">Deschide Meniul Complet →</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section section-muted">
+    <!-- Pitmaster Schedule & Wood Craft -->
+    <section class="section" id="program-foc">
       <div class="container">
-        <h2>About This Workspace</h2>
-        <p>
-          Website source files live in <code>site/</code> while DevCapsule and
-          workflow records stay at the repository root, keeping public web assets
-          cleanly separated from engineering notes.
-        </p>
+        <div class="section-header">
+          <div class="eyebrow">Orarul Focului</div>
+          <h2>Când ies tranșele proaspete din smoker și ceaun</h2>
+          <p>
+            Nu încălzim mâncarea la microunde. Gătim în tranșe zilnice, iar când o tranșă se termină, așteptăm
+            următorul foc.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <span class="schedule-time">12:00</span>
+              <div class="schedule-info">
+                <strong>Ceaunul de Prânz &amp; Primele Ciolane</strong>
+                <span>Gulașul de vită, fasolea cu afumătură și prima tranșă de ciolan clasic.</span>
+              </div>
+              <span class="schedule-status">Zilnic</span>
+            </div>
+
+            <div class="schedule-item">
+              <span class="schedule-time">15:30</span>
+              <div class="schedule-info">
+                <strong>Coaste St. Louis &amp; Pulled Pork</strong>
+                <span>Coastele glazurate la lemn de cireș și ceafa trasă după 12 ore de fum.</span>
+              </div>
+              <span class="schedule-status">Tranșă Caldă</span>
+            </div>
+
+            <div class="schedule-item">
+              <span class="schedule-time">18:00</span>
+              <div class="schedule-info">
+                <strong>Brisket 14h &amp; Tocăniță de Mistreț</strong>
+                <span>Pieptul de vită tăiat la comandă direct de pe planșetă și ceaunul de seară.</span>
+              </div>
+              <span class="schedule-status">Ediție Limitată</span>
+            </div>
+
+            <div class="schedule-item">
+              <span class="schedule-time">19:30</span>
+              <div class="schedule-info">
+                <strong>Ciolanele de Seară &amp; Platoul „Focul cel Mare”</strong>
+                <span>Tranșa de seară cu șorici proaspăt crocant și bere artizanală la halbă.</span>
+              </div>
+              <span class="schedule-status">Recomandat</span>
+            </div>
+          </div>
+
+          <aside class="wood-panel">
+            <h3>Cu ce lemne afumăm?</h3>
+            <p>
+              Fiecare tip de carne cere un lemn potrivit, uscat natural cel puțin 18 luni sub șopron, fără arome
+              artificiale sau rumeguș presat.
+            </p>
+            <div class="wood-item">
+              <strong><span>Lemn de Fag</span> <span>Smoker, Grătar &amp; Plită</span></strong>
+              <span>Jar puternic, constant și un fum curat, echilibrat, atât pentru afumare cât și pentru grătar și plita cu lemne.</span>
+            </div>
+            <div class="wood-item">
+              <strong><span>Lemn de Cireș</span> <span>Coaste &amp; Pulled Pork</span></strong>
+              <span>Oferă o culoare mahon intensă și o notă subtilă, ușor fructată.</span>
+            </div>
+            <div class="wood-item">
+              <strong><span>Lemn de Stejar</span> <span>Brisket de Vită</span></strong>
+              <span>Ardere lungă pentru sesiunile de 14 ore și o crustă robustă de piper și fum.</span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <!-- Reservation Section -->
+    <section class="section section-alt" id="rezervare">
       <div class="container">
-        <h2>Ready to Customize</h2>
-        <p>
-          Start a local server with
-          <code>python3 -m http.server 8000 --bind 0.0.0.0 --directory site</code>
-          and replace these starter sections with your own content.
-        </p>
+        <div class="reserve-grid">
+          <div>
+            <div class="eyebrow">Rezervări &amp; Locație</div>
+            <h2 class="font-display" style="font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.15; margin-bottom: 1rem;">
+              Păstrăm un ciolan cald pentru masa ta?
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 1.02rem;">
+              Pentru grupurile de peste 4 persoane sau dacă vii seara târziu și vrei sigur ciolan afumat ori brisket,
+              lasă-ne o notă în formular și le punem deoparte pe numele tău.
+            </p>
+
+            <div class="info-cards">
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Adresă</strong>
+                  <span>Strada Traian 433E, Galați</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Program</strong>
+                  <span>Marți – Duminică: 12:00 – 23:00 (Luni: pregătim lemnele și saramura)</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Telefon Rezervări</strong>
+                  <span>0724 555 890 • rezervări și comenzi la pachet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="reserve-form" id="reserveForm">
+            <h3>Rezervă o Masă</h3>
+            <p>Confirmare instantanee și precomandă opțională de ciolan sau platou smoker.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="reserveName">Nume complet</label>
+                <input type="text" id="reserveName" required placeholder="Ex: Andrei Popescu" />
+              </div>
+
+              <div class="form-group">
+                <label for="reservePhone">Telefon</label>
+                <input type="tel" id="reservePhone" required placeholder="07xx xxx xxx" />
+              </div>
+
+              <div class="form-group">
+                <label for="reserveDate">Data</label>
+                <input type="date" id="reserveDate" required />
+              </div>
+
+              <div class="form-group">
+                <label for="reserveTime">Ora</label>
+                <select id="reserveTime">
+                  <option value="13:00">13:00 (Prânz la ceaun)</option>
+                  <option value="15:30">15:30 (Tranșă coaste)</option>
+                  <option value="18:00">18:00 (Brisket proaspăt)</option>
+                  <option value="19:30" selected>19:30 (Ciolane de seară)</option>
+                  <option value="20:30">20:30 (Cină la grătar și plită)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reserveGuests">Număr persoane</label>
+                <select id="reserveGuests">
+                  <option value="2">2 persoane</option>
+                  <option value="4" selected>4 persoane</option>
+                  <option value="6">6 persoane</option>
+                  <option value="8+">8+ persoane (Masă mare)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reserveZone">Zona preferată</label>
+                <select id="reserveZone">
+                  <option value="Terasă lângă grătar și plită">Terasă lângă grătar și plita cu lemne</option>
+                  <option value="Salon interior">Salon rustic interior</option>
+                  <option value="Lângă Smoker">Masă cu vedere la Smoker</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="reserveNotes">Mențiuni / Precomandă preparate (opțional)</label>
+                <textarea
+                  id="reserveNotes"
+                  rows="3"
+                  placeholder="Ex: Vrem să punem deoparte 2 ciolane clasice și 1 porție de brisket..."
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Confirmă Rezervarea</button>
+            <div class="reserve-confirmation" id="reserveConfirmation" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="current-year">2026</span> website.</p>
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2c1.5 3.5 4 5.2 4 9a4 4 0 1 1-8 0c0-1.9.9-3.6 2-5 0 2 1 3 2 3 0-2.5-.5-4.5 0-7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LA TREI CEAUNE</strong>
+          <span>Fumărie Artizanală &amp; Ceaun</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 La Trei Ceaune. Gătit cu răbdare pe lemn de fag, cireș și stejar.</p>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- Selection Tray Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="tray-drawer" id="trayDrawer" aria-label="Selecția ta de preparate">
+    <div class="drawer-header">
+      <h3>Selecția Ta</h3>
+      <button class="close-drawer" id="closeTrayBtn" type="button" aria-label="Închide">✕</button>
+    </div>
+    <div class="drawer-body" id="trayItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="tray-total-row">
+        <span>Total estimat:</span>
+        <strong id="trayTotal">0 lei</strong>
+      </div>
+      <div style="display: grid; gap: 0.65rem;">
+        <button class="btn btn-primary" id="sendTrayToReserveBtn" type="button">
+          Atașează la Rezervare / Precomandă
+        </button>
+        <button class="btn btn-outline btn-sm" id="clearTrayBtn" type="button">Golește selecția</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>

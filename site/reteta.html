@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rețetă Completă — La Trei Ceaune</title>
+  <meta
+    name="description"
+    content="Rețetele complete La Trei Ceaune: ingrediente, cantități exacte, metode de preparare la ceaun pe arzător, smoker pe lemne, grătar cu jar și plită cu lemne."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c1.5 3.5 4 5.2 4 9a4 4 0 1 1-8 0c0-1.9.9-3.6 2-5 0 2 1 3 2 3 0-2.5-.5-4.5 0-7z" />
+            <path d="M5 19h14" />
+            <path d="M7 22h10" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LA TREI CEAUNE</strong>
+          <span>Fumărie &amp; Foc Viu</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="index.html#specialitati">Specialități</a></li>
+        <li><a href="meniu.html">Meniu</a></li>
+        <li><a href="reteta.html" class="active">Rețete</a></li>
+        <li><a href="index.html#program-foc">Programul Focului</a></li>
+        <li><a href="index.html#rezervare">Rezervări</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="tray-btn" id="openTrayBtn" type="button" aria-label="Deschide selecția ta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Selecția Mea</span>
+          <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <a href="index.html#rezervare" class="btn btn-primary btn-sm">Rezervă Masă</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Meniu navigare">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="recipeContainer">
+      <!-- Populated dynamically by app.js using RECIPES & MENU_ITEMS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2c1.5 3.5 4 5.2 4 9a4 4 0 1 1-8 0c0-1.9.9-3.6 2-5 0 2 1 3 2 3 0-2.5-.5-4.5 0-7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>LA TREI CEAUNE</strong>
+          <span>Fumărie Artizanală &amp; Ceaun</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 La Trei Ceaune. Gătit cu răbdare pe lemn de fag, cireș și stejar.</p>
+    </div>
+  </footer>
+
+  <!-- Selection Tray Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="tray-drawer" id="trayDrawer" aria-label="Selecția ta de preparate">
+    <div class="drawer-header">
+      <h3>Selecția Ta</h3>
+      <button class="close-drawer" id="closeTrayBtn" type="button" aria-label="Închide">✕</button>
+    </div>
+    <div class="drawer-body" id="trayItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="tray-total-row">
+        <span>Total estimat:</span>
+        <strong id="trayTotal">0 lei</strong>
+      </div>
+      <div style="display: grid; gap: 0.65rem;">
+        <button class="btn btn-primary" id="sendTrayToReserveBtn" type="button">
+          Atașează la Rezervare / Precomandă
+        </button>
+        <button class="btn btn-outline btn-sm" id="clearTrayBtn" type="button">Golește selecția</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

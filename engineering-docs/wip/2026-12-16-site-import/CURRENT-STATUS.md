@@ -18,11 +18,14 @@ Import the static website files from `raoul-website.tar.gz` into `site/`, verify
 
 ## Current State
 
-Workstream registered on `ws-site-import/extract-tarball` forked from the initial `main` baseline. Ready to extract website files from `raoul-website.tar.gz` (`website/`) into `site/` while preserving `site/checks/check.py` and `site/README.md`.
+- Initial bootstrap baseline committed on `main` (`9a1cd9d`), excluding `raoul-website.tar.gz`.
+- Extracted website files from `website/` inside `raoul-website.tar.gz` into `site/` (`index.html`, `meniu.html`, `reteta.html`, `styles.css`, `app.js`, `recipes.js`, `assets/`, `sah/`), skipping `website/.git/` and `website/.devcapsule/` and preserving `site/checks/check.py` and `site/README.md`.
+- Gate passed on `site/`: `/opt/playwright/venv/bin/python site/checks/check.py` verified desktop (`1440x920`) and mobile (`390x844`) with 0 HTTP/console/page errors, `<main>` rendered, and 0 horizontal overflow; `git diff --check` passed.
+- Local preview server started on `http://0.0.0.0:8000/` serving `site/`.
 
 ## Planned Next Step
 
-Extract the website files from `raoul-website.tar.gz` into `site/`, run `/opt/playwright/venv/bin/python site/checks/check.py` and `git diff --check`, then start the local preview server on port `8000`.
+Review the local preview at `http://localhost:8000/`, decide whether to keep or remove `raoul-website.tar.gz`, and when ready integrate `ws-site-import/extract-tarball` into `main` with `git merge --no-ff`.
 
 ## Document Index
 
