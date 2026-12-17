@@ -8,7 +8,7 @@ bundler or npm runtime dependencies.
 From the repository root:
 
 ```bash
-python3 -m http.server 8000 --bind 0.0.0.0 --directory site
+python3 -m http.server 8000 --bind 0.0.0.0 --directory proiecte/latreiceaune
 ```
 
 Open `http://localhost:8000/` (inside DevCapsule:
@@ -32,9 +32,15 @@ URL exactly as given, so it may name one page:
 ## Layout
 
 ```text
-site/
+proiecte/latreiceaune/
   index.html         semantic HTML5 entry page
-  css/styles.css     design tokens (:root), responsive layout, light/dark theme
-  js/main.js         progressive-enhancement JavaScript
+  meniu.html         menu page
+  reteta.html        recipes page
+  homemade.html      homemade garden jars catalog page
+  styles.css         design tokens (:root), responsive layout
+  app.js             interactive UI script
+  recipes.js         recipe data
+  assets/            site images
+site/
   checks/check.py    headless Chromium check across desktop and mobile viewports
 ```

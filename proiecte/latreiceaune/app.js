@@ -874,3 +874,20 @@ function renderRecipePage() {
 
 renderRecipePage();
 renderTray();
+
+// Touch/click toggle for jar detail popup (hover handles desktop automatically)
+const jarCards = document.querySelectorAll(".jar-card");
+if (jarCards.length > 0) {
+  jarCards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = card.classList.contains("is-open");
+      jarCards.forEach((c) => c.classList.remove("is-open"));
+      if (!wasOpen) card.classList.add("is-open");
+    });
+  });
+
+  document.addEventListener("click", () => {
+    jarCards.forEach((c) => c.classList.remove("is-open"));
+  });
+}

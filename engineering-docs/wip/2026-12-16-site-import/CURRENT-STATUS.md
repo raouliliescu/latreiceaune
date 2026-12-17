@@ -14,18 +14,22 @@ Target branch: `main` (`git merge --no-ff` under local-first exception in `WORKF
 
 ## Goal
 
-Import the static website files from `raoul-website.tar.gz` into `site/`, verify them with headless Chromium browser checks, and run the local preview server.
+Import the static website files from `raoul-website.tar.gz`, organize the La Trei Ceaune site under `proiecte/latreiceaune/`, verify them with headless Chromium browser checks, and run the local preview server.
 
 ## Current State
 
 - Initial bootstrap baseline committed on `main` (`9a1cd9d`), excluding `raoul-website.tar.gz`.
-- Extracted website files from `website/` inside `raoul-website.tar.gz` into `site/` (`index.html`, `meniu.html`, `reteta.html`, `styles.css`, `app.js`, `recipes.js`, `assets/`, `sah/`), skipping `website/.git/` and `website/.devcapsule/` and preserving `site/checks/check.py` and `site/README.md`.
-- Gate passed on `site/`: `/opt/playwright/venv/bin/python site/checks/check.py` verified desktop (`1440x920`) and mobile (`390x844`) with 0 HTTP/console/page errors, `<main>` rendered, and 0 horizontal overflow; `git diff --check` passed.
-- Local preview server started on `http://0.0.0.0:8000/` serving `site/`.
+- Extracted website files from `website/` inside `raoul-website.tar.gz` into `site/` (`5acb244`), then moved La Trei Ceaune site files (`index.html`, `meniu.html`, `reteta.html`, `styles.css`, `app.js`, `recipes.js`, `assets/`) into `proiecte/latreiceaune/` and deleted `sah/` per product owner request.
+- Extracted all 8 individual jar images from `proiecte/latreiceaune/assets/borcane.jpeg` into transparent PNG cutouts under `proiecte/latreiceaune/assets/borcane/` so each jar renders natively on the site's dark background.
+- Built the `#homemade` section on `proiecte/latreiceaune/index.html` and the dedicated `proiecte/latreiceaune/homemade.html` page with 8 individual jar cards in a 3-column desktop grid (`.jar-grid`, 2 columns on tablet, 1 on mobile; `.jar-card`: jar + title on the front, hover/tap detail window `.jar-detail-window` with volume, description, taste, and pairings), plus CTA buttons in hero, pillars, menu filter bar, and navbar, and WhatsApp `0740 151 365` bar.
+- Updated `site/checks/check.py`, `site/README.md`, and `WORKFLOW-LOCAL.md` to target `proiecte/latreiceaune/`.
+- Gate passed on `proiecte/latreiceaune/`: `/opt/playwright/venv/bin/python site/checks/check.py` (plus explicit checks on `homemade.html`, `meniu.html`, `reteta.html`, and jar hover popup verification) verified desktop (`1440x920`) and mobile (`390x844`) with 0 HTTP/console/page errors, `<main>` rendered, and 0 horizontal overflow; `git diff --check` passed.
+- Changes above are staged/modified in the working tree on `ws-site-import/extract-tarball` (not yet committed).
+- Local preview server running on `http://0.0.0.0:8000/` serving `proiecte/latreiceaune/`.
 
 ## Planned Next Step
 
-Review the local preview at `http://localhost:8000/`, decide whether to keep or remove `raoul-website.tar.gz`, and when ready integrate `ws-site-import/extract-tarball` into `main` with `git merge --no-ff`.
+Review the local preview at `http://localhost:8000/`, commit the `proiecte/latreiceaune/` restructure and homemade jars section on `ws-site-import/extract-tarball`, decide whether to keep or remove `raoul-website.tar.gz`, and when ready integrate into `main` with `git merge --no-ff`.
 
 ## Document Index
 

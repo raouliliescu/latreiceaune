@@ -123,10 +123,13 @@ def run_checks(url: str) -> None:
 
 def main() -> None:
     site_dir = pathlib.Path(__file__).resolve().parents[1]
+    repo_root = site_dir.parent
+    latreiceaune_dir = repo_root / "proiecte" / "latreiceaune"
+    target_dir = latreiceaune_dir if (latreiceaune_dir / "index.html").exists() else site_dir
     if len(sys.argv) > 1:
         run_checks(sys.argv[1])
     else:
-        with serve_site(site_dir) as url:
+        with serve_site(target_dir) as url:
             run_checks(url)
 
 
