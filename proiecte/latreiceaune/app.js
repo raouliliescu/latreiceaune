@@ -9,6 +9,7 @@ const MENU_ITEMS = [
     weight: "480g",
     method: "5h Ceaun pe Arzător",
     price: 58,
+    image: "assets/ceaun-dish.jpg",
     featured: true
   },
   {
@@ -20,6 +21,7 @@ const MENU_ITEMS = [
     weight: "450g",
     method: "Ceaun pe Arzător",
     price: 69,
+    image: "assets/meniu/ceaun-mistret.jpg",
     featured: true
   },
   {
@@ -31,6 +33,7 @@ const MENU_ITEMS = [
     weight: "520g",
     method: "Ceaun + Afumătură",
     price: 46,
+    image: "assets/meniu/ceaun-fasole.jpg",
     featured: false
   },
   {
@@ -42,6 +45,7 @@ const MENU_ITEMS = [
     weight: "450g",
     method: "Grătar Jar + Plită",
     price: 49,
+    image: "assets/meniu/ceaun-saramura.jpg",
     featured: false
   },
   {
@@ -53,6 +57,7 @@ const MENU_ITEMS = [
     weight: "460g",
     method: "4h Ceaun pe Arzător",
     price: 66,
+    image: "assets/meniu/ceaun-iahnie-miel.jpg",
     featured: false
   },
 
@@ -66,6 +71,7 @@ const MENU_ITEMS = [
     weight: "300g",
     method: "14h Stejar",
     price: 84,
+    image: "assets/meniu/smoker-brisket.jpg",
     featured: true
   },
   {
@@ -77,6 +83,7 @@ const MENU_ITEMS = [
     weight: "550g",
     method: "6h Lemn Cireș",
     price: 68,
+    image: "assets/meniu/smoker-coaste.jpg",
     featured: true
   },
   {
@@ -88,6 +95,7 @@ const MENU_ITEMS = [
     weight: "380g",
     method: "12h Fum Fag",
     price: 52,
+    image: "assets/meniu/smoker-pulled-pork.jpg",
     featured: false
   },
   {
@@ -99,6 +107,7 @@ const MENU_ITEMS = [
     weight: "350g",
     method: "Smoker + Grătar",
     price: 64,
+    image: "assets/meniu/smoker-pastrama.jpg",
     featured: false
   },
   {
@@ -110,6 +119,7 @@ const MENU_ITEMS = [
     weight: "~2.4 kg (3-4 Persoane)",
     method: "4h Smoker + 3.5h Cuptor",
     price: 225,
+    image: "assets/meniu/smoker-pulpa-porc.jpg",
     featured: true
   },
   {
@@ -121,6 +131,7 @@ const MENU_ITEMS = [
     weight: "1.4 kg",
     method: "Smoker + Grătar",
     price: 185,
+    image: "assets/smoker-platter.jpg",
     featured: true
   },
 
@@ -134,6 +145,7 @@ const MENU_ITEMS = [
     weight: "~1.1 kg",
     method: "48h + 6h Smoker",
     price: 78,
+    image: "assets/ciolan-porc.jpg",
     featured: true
   },
   {
@@ -145,6 +157,7 @@ const MENU_ITEMS = [
     weight: "~950g",
     method: "Glazură Stout",
     price: 84,
+    image: "assets/meniu/ciolan-bere.jpg",
     featured: true
   },
   {
@@ -156,6 +169,7 @@ const MENU_ITEMS = [
     weight: "~1.2 kg",
     method: "Smoker + Ceaun",
     price: 82,
+    image: "assets/meniu/ciolan-fasole.jpg",
     featured: false
   },
   {
@@ -167,6 +181,7 @@ const MENU_ITEMS = [
     weight: "~1.0 kg",
     method: "Fum & Chili",
     price: 81,
+    image: "assets/meniu/ciolan-iute.jpg",
     featured: false
   },
 
@@ -180,6 +195,7 @@ const MENU_ITEMS = [
     weight: "250g",
     method: "Plită cu Lemne",
     price: 19,
+    image: "assets/meniu/garn-cartofi.jpg",
     featured: false
   },
   {
@@ -191,6 +207,7 @@ const MENU_ITEMS = [
     weight: "280g",
     method: "Ceaun pe Arzător",
     price: 22,
+    image: "assets/meniu/garn-varza.jpg",
     featured: false
   },
   {
@@ -202,6 +219,7 @@ const MENU_ITEMS = [
     weight: "300g",
     method: "Ceaun pe Arzător",
     price: 21,
+    image: "assets/meniu/garn-mamaliga.jpg",
     featured: false
   },
   {
@@ -213,6 +231,7 @@ const MENU_ITEMS = [
     weight: "250g",
     method: "Cămară Proprie",
     price: 18,
+    image: "assets/meniu/garn-muraturi.jpg",
     featured: false
   },
   {
@@ -224,6 +243,7 @@ const MENU_ITEMS = [
     weight: "150g",
     method: "Rețetă Proprie",
     price: 15,
+    image: "assets/meniu/garn-sosuri.jpg",
     featured: false
   },
 
@@ -237,6 +257,7 @@ const MENU_ITEMS = [
     weight: "500ml",
     method: "Microberărie",
     price: 22,
+    image: "assets/meniu/drink-amber.jpg",
     featured: false
   },
   {
@@ -248,6 +269,7 @@ const MENU_ITEMS = [
     weight: "500ml",
     method: "Microberărie",
     price: 24,
+    image: "assets/meniu/drink-stout.jpg",
     featured: false
   },
   {
@@ -259,6 +281,7 @@ const MENU_ITEMS = [
     weight: "450ml",
     method: "Fără Zahăr Rafinat",
     price: 21,
+    image: "assets/meniu/drink-limonada.jpg",
     featured: false
   },
   {
@@ -270,6 +293,7 @@ const MENU_ITEMS = [
     weight: "150ml",
     method: "Dealu Mare",
     price: 26,
+    image: "assets/meniu/drink-feteasca.jpg",
     featured: false
   }
 ];
@@ -376,27 +400,32 @@ function renderMenu() {
     .map(
       (item) => `
       <article class="menu-card ${item.featured ? "featured" : ""}">
-        <div>
-          <div class="menu-badges">
-            <span class="badge">${item.categoryLabel}</span>
-            <span class="badge badge-method">${item.method}</span>
-            ${item.featured ? '<span class="badge badge-house">Recomandarea Casei</span>' : ""}
-          </div>
-          <div class="menu-card-top">
-            <h3>${item.name}</h3>
-            <span class="menu-price">${item.price} lei</span>
-          </div>
-          <p class="menu-desc">${item.desc}</p>
+        <div class="menu-card-media">
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
         </div>
-        <div class="menu-card-bottom">
-          <span class="menu-weight">Porție: ${item.weight}</span>
-          <div class="menu-card-actions">
-            <a class="recipe-btn" href="reteta.html?id=${encodeURIComponent(item.id)}">
-              Vezi Rețeta
-            </a>
-            <button class="add-btn" type="button" data-id="${item.id}">
-              + Adaugă în selecție
-            </button>
+        <div class="menu-card-content">
+          <div>
+            <div class="menu-badges">
+              <span class="badge">${item.categoryLabel}</span>
+              <span class="badge badge-method">${item.method}</span>
+              ${item.featured ? '<span class="badge badge-house">Recomandarea Casei</span>' : ""}
+            </div>
+            <div class="menu-card-top">
+              <h3>${item.name}</h3>
+              <span class="menu-price">${item.price} lei</span>
+            </div>
+            <p class="menu-desc">${item.desc}</p>
+          </div>
+          <div class="menu-card-bottom">
+            <span class="menu-weight">Porție: ${item.weight}</span>
+            <div class="menu-card-actions">
+              <a class="recipe-btn" href="reteta.html?id=${encodeURIComponent(item.id)}">
+                Vezi Rețeta
+              </a>
+              <button class="add-btn" type="button" data-id="${item.id}">
+                + Adaugă în selecție
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -693,6 +722,9 @@ function renderRecipePage() {
                         return `
                           <article class="related-card">
                             <div>
+                              <div class="related-media">
+                                <img src="${m.image}" alt="${escapeHtml(m.name)}" loading="lazy" />
+                              </div>
                               <div class="menu-badges">
                                 <span class="badge badge-method">${m.method}</span>
                                 ${r ? `<span class="badge">Total: ${r.totalTime}</span>` : ""}
@@ -744,6 +776,9 @@ function renderRecipePage() {
           </div>
 
           <div class="recipe-hero-meta">
+            <div class="recipe-hero-photo">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" />
+            </div>
             <span class="recipe-price-pill">${item.price} lei / ${item.weight}</span>
             <button class="btn btn-primary btn-sm add-btn" type="button" data-id="${item.id}">
               + Adaugă în selecție
@@ -842,6 +877,9 @@ function renderRecipePage() {
                   return `
                     <article class="related-card">
                       <div>
+                        <div class="related-media">
+                          <img src="${rel.image}" alt="${escapeHtml(rel.name)}" loading="lazy" />
+                        </div>
                         <div class="menu-badges">
                           <span class="badge badge-method">${rel.method}</span>
                           ${relRecipe ? `<span class="badge">${relRecipe.totalTime}</span>` : ""}

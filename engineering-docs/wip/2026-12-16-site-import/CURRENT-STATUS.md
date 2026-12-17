@@ -25,7 +25,8 @@ Import the static website files from `raoul-website.tar.gz`, organize the La Tre
 - Updated `site/checks/check.py`, `site/README.md`, and `WORKFLOW-LOCAL.md` to target `proiecte/latreiceaune/`.
 - Gate passed on `proiecte/latreiceaune/`: `/opt/playwright/venv/bin/python site/checks/check.py` (plus explicit checks on `homemade.html`, `meniu.html`, `reteta.html`, and jar hover popup verification) verified desktop (`1440x920`) and mobile (`390x844`) with 0 HTTP/console/page errors, `<main>` rendered, and 0 horizontal overflow; `git diff --check` passed.
 - Restructure and homemade jars section committed on `ws-site-import/extract-tarball` (`2ab57f0`); resumed branch after pausing `ws-bicla/init` (`2d9660f`).
-- Local preview server running on `http://0.0.0.0:8000/` serving `proiecte/latreiceaune/` (`HTTP 200 OK` verified), and `/opt/playwright/venv/bin/python site/checks/check.py` re-verified after branch switch.
+- Added dedicated photography to all 24 menu items in `proiecte/latreiceaune/app.js` (reusing `ceaun-dish.jpg`, `smoker-platter.jpg`, `ciolan-porc.jpg` + 21 newly generated culinary photos under `proiecte/latreiceaune/assets/meniu/`), styled `.menu-card-media`, `.related-media`, and `.recipe-hero-photo` in `styles.css`, and wired photos into `meniu.html` and `reteta.html`.
+- Local preview server running on `http://0.0.0.0:8000/` serving `proiecte/latreiceaune/` (`HTTP 200 OK` verified), and `/opt/playwright/venv/bin/python site/checks/check.py` re-verified across `index.html`, `meniu.html`, `reteta.html`.
 
 ## Planned Next Step
 
