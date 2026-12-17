@@ -495,45 +495,47 @@ const RECIPES = {
     tip: "Începeți platoul cu brisket-ul cât timp e fierbinte și suculent — este piesa care își pierde cel mai repede umiditatea după tăiere."
   },
 
-  "ciolan-clasic": {
-    yield: "1 ciolan întreg (~1.1 kg)",
-    prepTime: "48 ore (saramură aromatizată)",
-    cookTime: "6 ore (afumare + rumenire)",
-    totalTime: "54 ore",
-    methodDetail: "Saramură 48h + afumare caldă la fag + rumenire la temperatură înaltă",
-    temperature: "110°C afumare (5h 15m), apoi 230°C rumenire (45m)",
+  "ciolan-paine-bere": {
+    yield: "1 ciolan în pâine (~1.2 kg)",
+    prepTime: "20 min (pregătire bere și pâine)",
+    cookTime: "3 ore 15 min",
+    totalTime: "3 ore 35 min",
+    methodDetail: "Fierbere domoală în bere în ceaun pe arzător + rumenire scurtă + servire în pâine de casă cu mujdei opțional",
+    temperature: "Fierbere blândă (~95°C) în bere, apoi 210°C rumenire scurtă (20m)",
     ingredients: [
       { item: "Ciolan de porc întreg cu os și șorici", qty: "1.35 kg (crud)" },
-      { item: "Apă rece filtrată (pentru saramură)", qty: "2 l" },
-      { item: "Sare grunjoasă neiodată", qty: "100 g (saramură 5%)" },
-      { item: "Usturoi zdrobit", qty: "45 g" },
-      { item: "Ienibahar boabe, piper boabe, foi de dafin", qty: "10 g / 10 g / 4 foi" },
-      { item: "Varză călită leneșă (servire)", qty: "250 g" },
-      { item: "Hrean proaspăt ras și muștar de casă", qty: "40 g + 40 g" }
+      { item: "Bere blondă nefiltrată sau arămie (pentru fiert)", qty: "1.5 l" },
+      { item: "Apă (completare cât să acopere ciolanul)", qty: "500 ml" },
+      { item: "Ceapă galbenă tăiată în sferturi și morcov", qty: "200 g / 120 g" },
+      { item: "Usturoi zdrobit (pentru fiert) + căței pentru mujdei", qty: "40 g + 45 g" },
+      { item: "Ienibahar, piper boabe, foi de dafin, cimbru", qty: "8 g / 8 g / 4 foi" },
+      { item: "Sare grunjoasă neiodată", qty: "30 g" },
+      { item: "Pâine rotundă de casă cu coajă crocantă (bol)", qty: "1 buc (~650 g)" },
+      { item: "Mujdei de usturoi de casă (servit separat, opțional)", qty: "70 g" }
     ],
     steps: [
       {
-        title: "Saramura de 48 de ore",
-        time: "48 ore",
-        desc: "Fierbem 500 ml de apă cu sarea, usturoiul, ienibaharul, piperul și dafinul, apoi completăm cu 1.5 l apă rece. Scufundăm ciolanul complet în saramura răcită și îl ținem la 2–4°C timp de 48 de ore."
+        title: "Fierberea domoală în bere",
+        time: "2 ore 45 min",
+        desc: "Așază ciolanul în ceaun pe arzător și acoperă-l cu berea, apa, ceapa, morcovul, usturoiul zdrobit, ienibaharul, piperul, dafinul, cimbrul și sarea. Fierbe la foc mic fără clocot violent 2 ore și 45 de minute până când carnea devine foarte fragedă."
       },
       {
-        title: "Uscarea pielii și afumarea la lemn de fag",
-        time: "5 ore 15 min",
-        desc: "Ștergem ciolanul și îl uscăm 1 oră la aer rece. Îl afumăm în smoker pe lemn de fag la 110°C timp de 5 ore, până când carnea de lângă os devine fragedă (~85°C intern)."
+        title: "Reducția sosului și rumenirea scurtă",
+        time: "25 min",
+        desc: "Scoate ciolanul și rumenește-l 20 de minute la 210°C doar cât să prindă luciu auriu. Strecoară o parte din zeama de bere și las-o pe foc 10 minute să se concentreze."
       },
       {
-        title: "Crestarea și rumenirea șoriciului crocant",
-        time: "45 min",
-        desc: "Crestăm superficial șoriciul în romburi, îl ungem cu puțin ulei și mutăm ciolanul în cuptorul încins la 230°C timp de 40–45 de minute până când șoriciul face bășici aurii și crocante."
+        title: "Pregătirea pâinii de casă și a mujdeiului",
+        time: "10 min",
+        desc: "Taie un capac din pâinea rotundă, scobește miezul și rumenește interiorul 3 minute pe plita cu lemne. Prepară separat mujdeiul din usturoi frecat cu sare grunjoasă, ulei și puțină apă rece sau smântână."
       },
       {
-        title: "Servirea clasică",
+        title: "Montarea și servirea (cu sau fără mujdei)",
         time: "5 min",
-        desc: "Se aduce întreg pe fund de lemn, alături de varză călită, hrean proaspăt ras și muștar cu boabe."
+        desc: "Stropește interiorul pâinii cu câteva linguri de sos cald de bere, așază ciolanul întreg în pâine și adu la masă cu bolul de mujdei de usturoi alături, la alegere."
       }
     ],
-    tip: "Uscarea temeinică a șoriciului înainte de etapa finală de 230°C este cheia pentru un șorici care trosnește la cuțit."
+    tip: "Fierberea blândă în bere frăgezește colagenul fără a întări carnea, iar pâinea rumenită pe plită rămâne fermă și absoarbe sosul aromat de bere și usturoi."
   },
 
   "ciolan-bere": {

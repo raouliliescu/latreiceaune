@@ -137,15 +137,15 @@ const MENU_ITEMS = [
 
   // CIOLANE DE PORC
   {
-    id: "ciolan-clasic",
+    id: "ciolan-paine-bere",
     category: "ciolan",
     categoryLabel: "Ciolane de Porc",
-    name: "Ciolan Clasic de Porc Afumat și Rumenit",
-    desc: "Ciolan întreg marinat 48h în saramură cu usturoi și ienibahar, afumat 6h la fag și rumenit pentru șorici crocant. Cu varză călită, hrean ras și muștar.",
-    weight: "~1.1 kg",
-    method: "48h + 6h Smoker",
+    name: "Ciolan Fiert în Bere, Servit în Pâine",
+    desc: "Ciolan întreg fiert domol în bere cu usturoi, ienibahar și cimbru, rumenit scurt și așezat în pâine rotundă de casă scobită pe plită. Servit cu sau fără mujdei proaspăt de usturoi.",
+    weight: "~1.2 kg",
+    method: "Fiert în Bere + Pâine",
     price: 78,
-    image: "assets/ciolan-porc.jpg",
+    image: "assets/meniu/ciolan-paine-bere.jpg",
     featured: true
   },
   {

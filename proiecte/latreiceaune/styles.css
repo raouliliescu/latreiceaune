@@ -695,6 +695,7 @@ textarea {
   padding: 1.75rem;
   position: sticky;
   top: 98px;
+  min-width: 0;
 }
 
 .ingredients-card h2,
@@ -748,6 +749,7 @@ textarea {
 .steps-panel {
   display: grid;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .steps-subtitle {
@@ -1860,5 +1862,15 @@ textarea {
 @media (max-width: 560px) {
   .jar-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ingredient-row {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .ingredient-qty {
+    white-space: normal;
+    text-align: left;
   }
 }
