@@ -25,7 +25,8 @@ Import the static website files from `raoul-website.tar.gz`, organize the La Tre
 - Updated `site/checks/check.py`, `site/README.md`, and `WORKFLOW-LOCAL.md` to target `proiecte/latreiceaune/`.
 - Gate passed on `proiecte/latreiceaune/`: `/opt/playwright/venv/bin/python site/checks/check.py` (plus explicit checks on `homemade.html`, `meniu.html`, `reteta.html`, and jar hover popup verification) verified desktop (`1440x920`) and mobile (`390x844`) with 0 HTTP/console/page errors, `<main>` rendered, and 0 horizontal overflow; `git diff --check` passed.
 - Restructure and homemade jars section committed on `ws-site-import/extract-tarball` (`2ab57f0`); resumed branch after pausing `ws-bicla/init` (`2d9660f`).
-- Added dedicated photography to all 24 menu items in `proiecte/latreiceaune/app.js` (`bdbe594`) and replaced `ciolan-clasic` with `ciolan-paine-bere` (*Ciolan Fiert în Bere, Servit în Pâine*, cu sau fără mujdei de usturoi), complete with dedicated photo `assets/meniu/ciolan-paine-bere.jpg`, full recipe in `recipes.js`, and homepage pillar/schedule updates in `index.html`.
+- Added dedicated photography to all 24 menu items in `proiecte/latreiceaune/app.js` (`bdbe594`) and replaced `ciolan-clasic` with `ciolan-paine-bere` (*Ciolan Fiert în Bere, Servit în Pâine*, cu sau fără mujdei de usturoi) (`decc43d`).
+- Processed `proiecte/latreiceaune/assets/3 ceaune sigla.jpg` into transparent warm antique-gold & ember-glow PNGs (`assets/sigla-latreiceaune.png` and `assets/sigla-ceaune.png`) and integrated the logo across the navbar, hero emblem card, footer, and favicon of `index.html`, `meniu.html`, `reteta.html`, and `homemade.html`.
 - Local preview server running on `http://0.0.0.0:8000/` serving `proiecte/latreiceaune/` (`HTTP 200 OK` verified), and `/opt/playwright/venv/bin/python site/checks/check.py` re-verified across `index.html`, `meniu.html`, `reteta.html`.
 
 ## Planned Next Step
