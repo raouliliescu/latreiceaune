@@ -707,7 +707,7 @@ function renderRecipePage() {
           </div>
         </div>
       </section>
-      <section class="section" style="padding-top: 3rem;">
+      <section class="section section-subpage">
         <div class="container">
           ${categories
             .map((cat) => {
@@ -788,7 +788,7 @@ function renderRecipePage() {
       </div>
     </section>
 
-    <section class="section" style="padding-top: 2.75rem;">
+    <section class="section section-subpage">
       <div class="container">
         <div class="recipe-metrics">
           <div class="metric-card">

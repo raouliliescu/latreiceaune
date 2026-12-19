@@ -28,11 +28,14 @@ Import the static website files from `raoul-website.tar.gz`, organize the La Tre
 - Added dedicated photography to all 24 menu items in `proiecte/latreiceaune/app.js` (`bdbe594`) and replaced `ciolan-clasic` with `ciolan-paine-bere` (*Ciolan Fiert în Bere, Servit în Pâine*, cu sau fără mujdei de usturoi) (`decc43d`).
 - Processed `proiecte/latreiceaune/assets/3 ceaune sigla.jpg` into transparent warm antique-gold & ember-glow PNGs (`assets/sigla-latreiceaune.png` and `assets/sigla-ceaune.png`) and integrated the logo across all 4 pages (`0e6353c`).
 - Updated homemade products wording across `index.html`, `meniu.html`, and `homemade.html` to **Produse de Casă** (removing "borcan"/"la borcan" wording per product owner request).
-- Local preview server running on `http://0.0.0.0:8000/` serving `proiecte/latreiceaune/` (`HTTP 200 OK` verified), and `/opt/playwright/venv/bin/python site/checks/check.py` re-verified across `index.html`, `meniu.html`, `reteta.html`.
+- Replaced the hero photo with an outdoor wood-fired offset smoker against a green, sunny nature background (`proiecte/latreiceaune/assets/hero-smoker-nature.jpg`).
+- Updated the entire site (`proiecte/latreiceaune/styles.css`, `index.html`, `meniu.html`, `reteta.html`, `homemade.html`, `app.js`) to a warmer, lighter, and airier design: sunlit milk-ivory (`#fffdf9`), warm champagne (`#fff7eb`), and vanilla-cream (`#fff9ed`) surfaces; warm honey-apricot and pastel buttons (`#ffd98e -> #ffb563`); new warm editorial & humanist typography (`Lora` 600, `DM Sans`, `Outfit`) in roasted cocoa/chestnut/caramel tones (`#4a3222` / `#593f2e` / `#7c614d`); warm amber-cinnamon logo variants (`assets/sigla-latreiceaune-warm.png`, `assets/sigla-ceaune-warm.png`) on translucent cream-glass badges; and wider section/grid spacing across all pages. Verified with `/opt/playwright/venv/bin/python site/checks/check.py` across all pages plus `git diff --check`.
+- Verified all 4 pages (`index.html`, `meniu.html`, `reteta.html`, `homemade.html`) with `/opt/playwright/venv/bin/python site/checks/check.py` (desktop `1440x920`, mobile `390x844`, 0 HTTP/console/page errors, `<main>` rendered, 0 horizontal overflow) and `git diff --check`.
+- Per product owner direction (2026-12-19): kept `raoul-website.tar.gz` untracked locally (excluded from git history), configured `origin` as `git@github.com:raouliliescu/latreiceaune.git`, integrated `ws-site-import/extract-tarball` into `main` via `git merge --no-ff`, and pushed `main` and `ws-site-import/extract-tarball` (excluding `ws-bicla/init`).
 
 ## Planned Next Step
 
-Review the local preview at `http://localhost:8000/`, decide whether to keep or remove `raoul-website.tar.gz`, and when ready integrate into `main` with `git merge --no-ff`.
+Decide whether to replace Google Fonts CDN `<link>` tags with local fonts per `WORKFLOW-LOCAL.md` rule 3, and whether to initialize the shared `coordination` branch on `origin` or continue local-first workflow.
 
 ## Document Index
 
@@ -40,5 +43,4 @@ Review the local preview at `http://localhost:8000/`, decide whether to keep or 
 
 ## Open Threads
 
-- Confirm with product owner whether `raoul-website.tar.gz` should remain in the project root or be removed after verification.
 - Confirm whether Google Fonts CDN `<link>` tags from the imported HTML should remain or be replaced with local fonts per `WORKFLOW-LOCAL.md` rule 3.
