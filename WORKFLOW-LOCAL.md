@@ -17,13 +17,15 @@ introduces versioned releases later.
 ## Release Policy
 
 None: the project cuts no versioned release tags by default. Publishing is a
-static deployment of `site/` after the gate passes.
+static deployment of `proiecte/latreiceaune/` after the gate passes.
 
 ## Static Website Conventions
 
-1. Keep website files under `site/` (`site/index.html`, `site/css/`, `site/js/`,
-   and any `site/assets/`). Keep DevCapsule configuration and workflow records
-   at the repository root so serving or deploying `site/` never exposes
+1. Keep website files for La Trei Ceaune under `proiecte/latreiceaune/`
+   (`proiecte/latreiceaune/index.html`, `meniu.html`, `reteta.html`,
+   `homemade.html`, `styles.css`, `app.js`, `recipes.js`, and `assets/`). Keep
+   DevCapsule configuration, checks (`site/checks/check.py`), and workflow
+   records separate so deploying `proiecte/latreiceaune/` never exposes
    engineering records.
 2. Prefer clean semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`,
    `<article>`, `<footer>`), modern CSS with `:root` custom properties and
@@ -49,24 +51,26 @@ Every command below runs from the repository root.
   /opt/playwright/venv/bin/python site/checks/check.py
   ```
 
-  Starts an ephemeral local HTTP server on `127.0.0.1` against `site/` and
-  verifies HTTP 200 responses, zero `pageerror` exceptions, zero
-  `console.error` messages, visible `<main>` content, and zero horizontal
-  overflow across desktop (`1440x920`) and mobile (`390x844`) viewports. Record
-  the summary in the active status file.
+  Starts an ephemeral local HTTP server on `127.0.0.1` against
+  `proiecte/latreiceaune/` (falling back to `site/` if absent) and verifies HTTP
+  200 responses, zero `pageerror` exceptions, zero `console.error` messages,
+  visible `<main>` content, and zero horizontal overflow across desktop
+  (`1440x920`) and mobile (`390x844`) viewports. Record the summary in the
+  active status file.
 - **Smoke test**:
 
   ```bash
-  python3 -m http.server 8000 --bind 0.0.0.0 --directory site
+  python3 -m http.server 8000 --bind 0.0.0.0 --directory proiecte/latreiceaune
   ```
 
   Confirm `curl -fsSI http://127.0.0.1:8000/` returns `200 OK` (and open
   `http://localhost:8000/` via `devcapsule host-open http://localhost:8000/`
   when previewing interactively).
 - **Gate**: Before a checkpoint and before integration: for changes under
-  `site/`, run `/opt/playwright/venv/bin/python site/checks/check.py` and
-  `git diff --check`. For documentation-only changes, verify relative Markdown
-  links and run `git diff --check`.
+  `proiecte/latreiceaune/` or `site/`, run
+  `/opt/playwright/venv/bin/python site/checks/check.py` and `git diff --check`.
+  For documentation-only changes, verify relative Markdown links and run
+  `git diff --check`.
 
 ## Host Capabilities
 
