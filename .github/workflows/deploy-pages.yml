@@ -1,0 +1,48 @@
+name: Deploy La Trei Ceaune to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "proiecte/latreiceaune/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify static site entrypoints
+        run: |
+          test -f proiecte/latreiceaune/index.html
+          test -f proiecte/latreiceaune/meniu.html
+          test -f proiecte/latreiceaune/reteta.html
+          test -f proiecte/latreiceaune/homemade.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: proiecte/latreiceaune
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
