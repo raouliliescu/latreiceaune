@@ -31,11 +31,12 @@ Import the static website files from `raoul-website.tar.gz`, organize the La Tre
 - Replaced the hero photo with an outdoor wood-fired offset smoker against a green, sunny nature background (`proiecte/latreiceaune/assets/hero-smoker-nature.jpg`).
 - Updated the entire site (`proiecte/latreiceaune/styles.css`, `index.html`, `meniu.html`, `reteta.html`, `homemade.html`, `app.js`) to a warmer, lighter, and airier design: sunlit milk-ivory (`#fffdf9`), warm champagne (`#fff7eb`), and vanilla-cream (`#fff9ed`) surfaces; warm honey-apricot and pastel buttons (`#ffd98e -> #ffb563`); new warm editorial & humanist typography (`Lora` 600, `DM Sans`, `Outfit`) in roasted cocoa/chestnut/caramel tones (`#4a3222` / `#593f2e` / `#7c614d`); warm amber-cinnamon logo variants (`assets/sigla-latreiceaune-warm.png`, `assets/sigla-ceaune-warm.png`) on translucent cream-glass badges; and wider section/grid spacing across all pages. Verified with `/opt/playwright/venv/bin/python site/checks/check.py` across all pages plus `git diff --check`.
 - Verified all 4 pages (`index.html`, `meniu.html`, `reteta.html`, `homemade.html`) with `/opt/playwright/venv/bin/python site/checks/check.py` (desktop `1440x920`, mobile `390x844`, 0 HTTP/console/page errors, `<main>` rendered, 0 horizontal overflow) and `git diff --check`.
-- Per product owner direction (2026-12-19): kept `raoul-website.tar.gz` untracked locally (excluded from git history), configured `origin` as `git@github.com:raouliliescu/latreiceaune.git`, integrated `ws-site-import/extract-tarball` into `main` via `git merge --no-ff`, and pushed `main` and `ws-site-import/extract-tarball` (excluding `ws-bicla/init`).
+- Per product owner direction (2026-12-19): kept `raoul-website.tar.gz` untracked locally (excluded from git history), configured `origin` as `git@github.com:raouliliescu/latreiceaune.git`, integrated `ws-site-import/extract-tarball` into `main` via `git merge --no-ff` (`39af989`), and pushed `main` and `ws-site-import/extract-tarball` (excluding `ws-bicla/init`).
+- Added GitHub Pages deployment workflow at `.github/workflows/deploy-pages.yml` publishing only `proiecte/latreiceaune/` on pushes to `main` (touching `proiecte/latreiceaune/**` or the workflow) and via `workflow_dispatch`.
 
 ## Planned Next Step
 
-Decide whether to replace Google Fonts CDN `<link>` tags with local fonts per `WORKFLOW-LOCAL.md` rule 3, and whether to initialize the shared `coordination` branch on `origin` or continue local-first workflow.
+Enable GitHub Pages (`Settings -> Pages -> Build and deployment -> Source: GitHub Actions`) on `raouliliescu/latreiceaune` if not already enabled, verify the live GitHub Pages URL, and decide whether to replace Google Fonts CDN `<link>` tags with local fonts per `WORKFLOW-LOCAL.md` rule 3.
 
 ## Document Index
 
