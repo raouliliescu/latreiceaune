@@ -495,6 +495,46 @@ const RECIPES = {
     tip: "Începeți platoul cu brisket-ul cât timp e fierbinte și suculent — este piesa care își pierde cel mai repede umiditatea după tăiere."
   },
 
+  "ciolan-crocant": {
+    yield: "1 ciolan (~950g)",
+    prepTime: "24 ore (saramură aromată)",
+    cookTime: "3 ore 45 min",
+    totalTime: "27 ore 45 min",
+    methodDetail: "Saramură cu usturoi și ierburi + gătire lentă acoperită + rumenire la temperatură înaltă pentru șorici crocant",
+    temperature: "155°C gătire lentă, apoi 230°C rumenire crocantă",
+    ingredients: [
+      { item: "Ciolan de porc întreg cu os și șorici", qty: "1.25 kg (crud)" },
+      { item: "Apă rece filtrată (pentru saramură 5%)", qty: "2 l" },
+      { item: "Sare grunjoasă neiodată", qty: "100 g" },
+      { item: "Usturoi zdrobit, cimbru, foi de dafin și piper boabe", qty: "35 g / 3 crenguțe / 3 foi / 8 g" },
+      { item: "Bere blondă sau supă de oase (pentru tavă)", qty: "300 ml" },
+      { item: "Ulei neutru și sare fină (pentru șorici)", qty: "15 ml / 5 g" }
+    ],
+    steps: [
+      {
+        title: "Saramura și uscarea șoriciului",
+        time: "24 ore",
+        desc: "Ține ciolanul 24 de ore la rece în saramura cu usturoi, cimbru, dafin și piper boabe. Scoate-l, tamponează-l foarte bine și lasă-l descoperit la frigider 2–3 ore ca șoriciul să se usuce."
+      },
+      {
+        title: "Gătirea lentă până la frăgezire",
+        time: "3 ore",
+        desc: "Așază ciolanul într-o tavă adâncă cu berea sau supa caldă, acoperă etanș și gătește la 155°C timp de 3 ore până când carnea se desprinde ușor de pe os."
+      },
+      {
+        title: "Rumenirea pentru crustă crocantă",
+        time: "45 min",
+        desc: "Descoperă tava, unge ușor șoriciul cu ulei și presară sare fină, apoi rumenește la 230°C până când șoriciul devine auriu, bășicat și crocant."
+      },
+      {
+        title: "Odihna și servirea",
+        time: "10 min",
+        desc: "Lasă ciolanul 10 minute să se așeze, apoi servește-l fierbinte pe tocător de lemn."
+      }
+    ],
+    tip: "Șoriciul bine uscat înainte de rumenire și temperaturile ridicate din ultimele 45 de minute garantează o crustă crocantă fără să usuce carnea."
+  },
+
   "ciolan-paine-bere": {
     yield: "1 ciolan în pâine (~1.2 kg)",
     prepTime: "20 min (pregătire bere și pâine)",

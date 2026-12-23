@@ -137,6 +137,19 @@ const MENU_ITEMS = [
 
   // CIOLANE DE PORC
   {
+    id: "ciolan-crocant",
+    category: "ciolan",
+    categoryLabel: "Ciolane de Porc",
+    name: "Ciolan de Porc Crocant",
+    desc: "Ciolan întreg de porc gătit lent până la frăgezire completă și rumenit intens pentru șorici auriu și crocant, servit fierbinte pe tocător de lemn.",
+    weight: "~950g",
+    method: "Șorici Crocant",
+    price: 60,
+    image: "assets/ciolan.jpeg",
+    video: "assets/ciolan.mp4",
+    featured: true
+  },
+  {
     id: "ciolan-paine-bere",
     category: "ciolan",
     categoryLabel: "Ciolane de Porc",
@@ -374,6 +387,11 @@ function showToast(message) {
   }, 2400);
 }
 
+function renderVideoMediaAttrs(item) {
+  if (!item.video) return "";
+  return `data-video="${escapeHtml(item.video)}" data-video-title="${escapeHtml(item.name)}" tabindex="0" role="button" aria-label="Deschide video pentru ${escapeHtml(item.name)}"`;
+}
+
 function renderMenu() {
   if (!menuGrid) return;
   const query = searchQuery.trim().toLowerCase();
@@ -400,8 +418,9 @@ function renderMenu() {
     .map(
       (item) => `
       <article class="menu-card ${item.featured ? "featured" : ""}">
-        <div class="menu-card-media">
+        <div class="menu-card-media ${item.video ? "has-video" : ""}" ${renderVideoMediaAttrs(item)}>
           <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          ${item.video ? '<span class="video-badge" aria-hidden="true">▶ Video</span>' : ""}
         </div>
         <div class="menu-card-content">
           <div>
@@ -722,8 +741,9 @@ function renderRecipePage() {
                         return `
                           <article class="related-card">
                             <div>
-                              <div class="related-media">
+                              <div class="related-media ${m.video ? "has-video" : ""}" ${renderVideoMediaAttrs(m)}>
                                 <img src="${m.image}" alt="${escapeHtml(m.name)}" loading="lazy" />
+                                ${m.video ? '<span class="video-badge" aria-hidden="true">▶ Video</span>' : ""}
                               </div>
                               <div class="menu-badges">
                                 <span class="badge badge-method">${m.method}</span>
@@ -776,8 +796,9 @@ function renderRecipePage() {
           </div>
 
           <div class="recipe-hero-meta">
-            <div class="recipe-hero-photo">
+            <div class="recipe-hero-photo ${item.video ? "has-video" : ""}" ${renderVideoMediaAttrs(item)}>
               <img src="${item.image}" alt="${escapeHtml(item.name)}" />
+              ${item.video ? '<span class="video-badge" aria-hidden="true">▶ Video</span>' : ""}
             </div>
             <span class="recipe-price-pill">${item.price} lei / ${item.weight}</span>
             <button class="btn btn-primary btn-sm add-btn" type="button" data-id="${item.id}">
@@ -877,8 +898,9 @@ function renderRecipePage() {
                   return `
                     <article class="related-card">
                       <div>
-                        <div class="related-media">
+                        <div class="related-media ${rel.video ? "has-video" : ""}" ${renderVideoMediaAttrs(rel)}>
                           <img src="${rel.image}" alt="${escapeHtml(rel.name)}" loading="lazy" />
+                          ${rel.video ? '<span class="video-badge" aria-hidden="true">▶ Video</span>' : ""}
                         </div>
                         <div class="menu-badges">
                           <span class="badge badge-method">${rel.method}</span>
@@ -929,3 +951,140 @@ if (jarCards.length > 0) {
     jarCards.forEach((c) => c.classList.remove("is-open"));
   });
 }
+
+// Video preview window on hover (and click/keyboard) for dishes with video
+const videoModalState = {
+  backdrop: null,
+  player: null,
+  titleEl: null,
+  closeBtn: null,
+  hoverTimer: null,
+  activeHoverTrigger: null,
+  suppressedTrigger: null,
+  lastTriggerEl: null,
+  isOpen: false
+};
+
+function ensureVideoModal() {
+  if (videoModalState.backdrop) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "video-modal-backdrop";
+  backdrop.id = "videoModalBackdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  backdrop.innerHTML = `
+    <div class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="video-modal-header">
+        <div>
+          <span class="video-modal-eyebrow">Video Preparat</span>
+          <h3 id="videoModalTitle"></h3>
+        </div>
+        <button class="close-drawer" id="closeVideoModalBtn" type="button" aria-label="Închide fereastra video">✕</button>
+      </div>
+      <div class="video-modal-body">
+        <video id="videoModalPlayer" class="video-modal-player" controls autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  videoModalState.backdrop = backdrop;
+  videoModalState.player = backdrop.querySelector("#videoModalPlayer");
+  videoModalState.titleEl = backdrop.querySelector("#videoModalTitle");
+  videoModalState.closeBtn = backdrop.querySelector("#closeVideoModalBtn");
+
+  videoModalState.closeBtn.addEventListener("click", closeVideoModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeVideoModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && videoModalState.isOpen) {
+      closeVideoModal();
+    }
+  });
+}
+
+function openVideoModal(videoSrc, title, triggerEl) {
+  if (!videoSrc) return;
+  ensureVideoModal();
+
+  videoModalState.lastTriggerEl = triggerEl || null;
+  videoModalState.titleEl.textContent = title || "Previzualizare Video";
+
+  if (videoModalState.player.getAttribute("src") !== videoSrc) {
+    videoModalState.player.setAttribute("src", videoSrc);
+  }
+  videoModalState.player.currentTime = 0;
+  videoModalState.player.muted = true;
+
+  videoModalState.backdrop.classList.add("open");
+  videoModalState.backdrop.setAttribute("aria-hidden", "false");
+  videoModalState.isOpen = true;
+
+  const playPromise = videoModalState.player.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => {});
+  }
+}
+
+function closeVideoModal() {
+  if (!videoModalState.backdrop || !videoModalState.isOpen) return;
+
+  videoModalState.backdrop.classList.remove("open");
+  videoModalState.backdrop.setAttribute("aria-hidden", "true");
+  videoModalState.isOpen = false;
+  videoModalState.suppressedTrigger = videoModalState.lastTriggerEl;
+
+  if (videoModalState.player) {
+    videoModalState.player.pause();
+    videoModalState.player.removeAttribute("src");
+    videoModalState.player.load();
+  }
+}
+
+document.addEventListener("mouseover", (e) => {
+  const trigger = e.target.closest(".has-video[data-video]");
+  if (!trigger) return;
+  if (videoModalState.activeHoverTrigger === trigger) return;
+
+  videoModalState.activeHoverTrigger = trigger;
+  if (videoModalState.suppressedTrigger === trigger) return;
+
+  clearTimeout(videoModalState.hoverTimer);
+  videoModalState.hoverTimer = setTimeout(() => {
+    if (videoModalState.activeHoverTrigger === trigger && !videoModalState.isOpen) {
+      openVideoModal(trigger.dataset.video, trigger.dataset.videoTitle, trigger);
+    }
+  }, 120);
+});
+
+document.addEventListener("mouseout", (e) => {
+  const trigger = e.target.closest(".has-video[data-video]");
+  if (!trigger) return;
+  if (e.relatedTarget && trigger.contains(e.relatedTarget)) return;
+
+  if (videoModalState.activeHoverTrigger === trigger) {
+    videoModalState.activeHoverTrigger = null;
+  }
+  if (videoModalState.suppressedTrigger === trigger) {
+    videoModalState.suppressedTrigger = null;
+  }
+  clearTimeout(videoModalState.hoverTimer);
+});
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest(".has-video[data-video]");
+  if (!trigger) return;
+  clearTimeout(videoModalState.hoverTimer);
+  openVideoModal(trigger.dataset.video, trigger.dataset.videoTitle, trigger);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const trigger = e.target.closest(".has-video[data-video]");
+  if (!trigger) return;
+  e.preventDefault();
+  clearTimeout(videoModalState.hoverTimer);
+  openVideoModal(trigger.dataset.video, trigger.dataset.videoTitle, trigger);
+});

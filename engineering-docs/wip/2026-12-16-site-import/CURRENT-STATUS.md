@@ -33,10 +33,11 @@ Import the static website files from `raoul-website.tar.gz`, organize the La Tre
 - Verified all 4 pages (`index.html`, `meniu.html`, `reteta.html`, `homemade.html`) with `/opt/playwright/venv/bin/python site/checks/check.py` (desktop `1440x920`, mobile `390x844`, 0 HTTP/console/page errors, `<main>` rendered, 0 horizontal overflow) and `git diff --check`.
 - Per product owner direction (2026-12-19): kept `raoul-website.tar.gz` untracked locally (excluded from git history), configured `origin` as `git@github.com:raouliliescu/latreiceaune.git`, integrated `ws-site-import/extract-tarball` into `main` via `git merge --no-ff` (`39af989`), and pushed `main` and `ws-site-import/extract-tarball` (excluding `ws-bicla/init`).
 - Added GitHub Pages deployment workflow at `.github/workflows/deploy-pages.yml` publishing only `proiecte/latreiceaune/` on pushes to `main` (touching `proiecte/latreiceaune/**` or the workflow) and via `workflow_dispatch`.
+- Added the new **Ciolan de Porc Crocant** dish (`60 lei`, id `ciolan-crocant`) in `proiecte/latreiceaune/app.js` and its full recipe in `proiecte/latreiceaune/recipes.js`, displaying the static `proiecte/latreiceaune/assets/ciolan.jpeg` photo and opening `proiecte/latreiceaune/assets/ciolan.mp4` in a modal video window (`#videoModalBackdrop`) on mouse hover (plus click/tap and keyboard `Enter`/`Space`, styled in `proiecte/latreiceaune/styles.css`). Verified across `index.html`, `meniu.html`, `reteta.html`, `reteta.html?id=ciolan-crocant`, and `homemade.html` on desktop (`1440x920`) and mobile (`390x844`), including hover-to-open video playback (`readyState: 4`, `paused: false`), with 0 HTTP/console/page errors and 0 horizontal overflow.
 
 ## Planned Next Step
 
-Enable GitHub Pages (`Settings -> Pages -> Build and deployment -> Source: GitHub Actions`) on `raouliliescu/latreiceaune` if not already enabled, verify the live GitHub Pages URL, and decide whether to replace Google Fonts CDN `<link>` tags with local fonts per `WORKFLOW-LOCAL.md` rule 3.
+Enable GitHub Pages (`Settings -> Pages -> Build and deployment -> Source: GitHub Actions`) on `raouliliescu/latreiceaune` if not already enabled, verify the live GitHub Pages URL (including the **Ciolan de Porc Crocant** hover video), and decide whether to replace Google Fonts CDN `<link>` tags with local fonts per `WORKFLOW-LOCAL.md` rule 3.
 
 ## Document Index
 

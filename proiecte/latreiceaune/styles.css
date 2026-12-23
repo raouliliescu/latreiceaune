@@ -1842,6 +1842,118 @@ textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Video preview trigger & modal window */
+.has-video {
+  position: relative;
+  cursor: pointer;
+}
+
+.video-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 251, 236, 0.94);
+  border: 1px solid rgba(232, 162, 82, 0.56);
+  color: #8f5314;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(186, 118, 48, 0.14);
+  pointer-events: none;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.has-video:hover .video-badge {
+  transform: scale(1.04);
+  background: #fff4d8;
+}
+
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(58, 38, 22, 0.48);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.video-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.video-modal {
+  width: min(760px, 100%);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 70px rgba(84, 50, 22, 0.28);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.22s ease;
+}
+
+.video-modal-backdrop.open .video-modal {
+  transform: translateY(0) scale(1);
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.video-modal-eyebrow {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.15rem;
+}
+
+.video-modal-header h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.25;
+}
+
+.video-modal-body {
+  padding: 0.9rem;
+  background: #1c130c;
+}
+
+.video-modal-player {
+  display: block;
+  width: 100%;
+  max-height: min(72vh, 560px);
+  border-radius: var(--radius-sm);
+  background: #000000;
+}
+
 /* Homemade Jars Section */
 #homemade.section-alt {
   background:
